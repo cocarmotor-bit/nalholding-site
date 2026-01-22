@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAL Research Lab — Human Systems Research</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-black: #0A0F1F;
+            --ai-blue: #3B82F6;
+            --accent-cyan: #06B6D4;
+            --soft-gray: #9CA3AF;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, sans-serif;
+            background: var(--deep-black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 2rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            background: rgba(10, 15, 31, 0.98);
+            backdrop-filter: blur(20px);
+        }
+
+        .logo {
+            height: 60px;
+            display: block;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.4rem 0;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0.7;
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+
+        .logo:hover::before {
+            opacity: 1;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+            display: block;
+            filter: brightness(1.25) contrast(1.15) drop-shadow(0 0 12px rgba(59, 130, 246, 0.25)) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.1));
+        }
+
+        .logo:hover img {
+            filter: brightness(1.3) contrast(1.2) drop-shadow(0 0 16px rgba(59, 130, 246, 0.35)) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.15));
+        }
+
+        .nav-link {
+            color: var(--soft-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--ai-blue);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .lab-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ai-blue);
+            border: 1px solid var(--ai-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--soft-gray);
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Section */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--soft-gray);
+            font-size: 1.15rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Research Domains */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .research-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+        }
+
+        .research-card:hover {
+            background: rgba(59, 130, 246, 0.05);
+            border-color: var(--ai-blue);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-description {
+            color: var(--soft-gray);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .topic-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--ai-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Open Problems */
+        .problems-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0F1629 100%);
+        }
+
+        .problem-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .problem-item {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--ai-blue);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .problem-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--ai-blue);
+        }
+
+        .problem-description {
+            color: var(--soft-gray);
+            line-height: 1.7;
+        }
+
+        /* Collaboration */
+        .collab-section {
+            background: var(--deep-black);
+        }
+
+        .collab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+        }
+
+        .collab-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .collab-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--ai-blue);
+        }
+
+        .collab-card p {
+            color: var(--soft-gray);
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+
+        .cta-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: var(--soft-gray);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.05rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background: var(--ai-blue);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Publications */
+        .publications-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0F1629 100%);
+        }
+
+        .publication-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pub-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .pub-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--soft-gray);
+            margin-bottom: 1rem;
+        }
+
+        .pub-status {
+            display: inline-block;
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--ai-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 5%;
+            }
+
+            .logo {
+                height: 48px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-section {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="nal-holding.html" class="logo">
+            <img src="nalholding.png" alt="NAL Holding logo">
+        </a>
+        <a href="nal-holding.html" class="nav-link">← Back to NAL Holding</a>
+    </nav>
+
+    <div class="hero">
+        <div class="lab-badge">NAL Research Lab</div>
+        <h1>Human Systems Research</h1>
+        <p class="hero-subtitle">Advancing the science of human optimization through interdisciplinary research in AI, cognitive science, behavioral design, and systems thinking.</p>
+    </div>
+
+    <!-- Research Domains -->
+    <section>
+        <h2 class="section-title">Research Domains</h2>
+        <p class="section-subtitle">Our work spans multiple disciplines to understand and optimize human systems</p>
+        
+        <div style="text-align: center; margin-bottom: 3rem; padding: 1.5rem; background: rgba(59, 130, 246, 0.05); border-radius: 12px; max-width: 800px; margin-left: auto; margin-right: auto; border: 1px solid rgba(59, 130, 246, 0.2);">
+            <p style="color: var(--soft-gray); font-size: 0.95rem; line-height: 1.7;">
+                <strong style="color: var(--ai-blue);">Applied Research:</strong> MindNAL serves as a real-world testing ground for Human Operating System research, bridging academic inquiry with practical implementation.
+            </p>
+        </div>
+
+        <div class="research-grid">
+            <div class="research-card">
+                <div class="card-icon">🧠</div>
+                <h3 class="card-title">Human Operating Systems</h3>
+                <p class="card-description">Frameworks for understanding human cognition, decision-making, and behavior as integrated systems. How do we model the complete human experience?</p>
+                <div class="card-topics">
+                    <span class="topic-tag">Systems Theory</span>
+                    <span class="topic-tag">Cognitive Architecture</span>
+                    <span class="topic-tag">Life Design</span>
+                </div>
+            </div>
+
+            <div class="research-card">
+                <div class="card-icon">🤖</div>
+                <h3 class="card-title">AI-Human Symbiosis</h3>
+                <p class="card-description">Designing AI agents that enhance rather than replace human capability. How do we build AI that makes humans more human?</p>
+                <div class="card-topics">
+                    <span class="topic-tag">Agent Design</span>
+                    <span class="topic-tag">Personalization</span>
+                    <span class="topic-tag">Human-AI Interaction</span>
+                </div>
+            </div>
+
+            <div class="research-card">
+                <div class="card-icon">⚡</div>
+                <h3 class="card-title">Behavioral Architecture</h3>
+                <p class="card-description">Understanding habit formation, motivation, and sustainable behavior change. What actually works for long-term transformation?</p>
+                <div class="card-topics">
+                    <span class="topic-tag">Habit Science</span>
+                    <span class="topic-tag">Motivation Theory</span>
+                    <span class="topic-tag">Intervention Design</span>
+                </div>
+            </div>
+
+            <div class="research-card">
+                <div class="card-icon">📊</div>
+                <h3 class="card-title">Quantified Self Science</h3>
+                <p class="card-description">Methods for measuring, analyzing, and optimizing human performance across physical, mental, and emotional dimensions.</p>
+                <div class="card-topics">
+                    <span class="topic-tag">Biomarkers</span>
+                    <span class="topic-tag">Performance Metrics</span>
+                    <span class="topic-tag">Data Integration</span>
+                </div>
+            </div>
+
+            <div class="research-card">
+                <div class="card-icon">🌐</div>
+                <h3 class="card-title">Digital Minimalism</h3>
+                <p class="card-description">Research on attention, focus, and intentional technology use. How do we design tech that respects human cognition?</p>
+                <div class="card-topics">
+                    <span class="topic-tag">Attention Science</span>
+                    <span class="topic-tag">Interface Design</span>
+                    <span class="topic-tag">Digital Wellness</span>
+                </div>
+            </div>
+
+            <div class="research-card">
+                <div class="card-icon">🔬</div>
+                <h3 class="card-title">Collective Intelligence</h3>
+                <p class="card-description">How groups, communities, and networks can optimize collective decision-making and problem-solving at scale.</p>
+                <div class="card-topics">
+                    <span class="topic-tag">Network Science</span>
+                    <span class="topic-tag">Collaboration</span>
+                    <span class="topic-tag">Emergent Systems</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open Problems -->
+    <section class="problems-section">
+        <h2 class="section-title">Open Research Problems</h2>
+        <p class="section-subtitle">Critical questions we're exploring—collaboration welcome</p>
+        <div class="problem-list">
+            <div class="problem-item">
+                <div class="problem-title">1. Cross-Domain Optimization</div>
+                <p class="problem-description">How do we optimize across competing dimensions (productivity vs. health, short-term vs. long-term) without sacrificing one for another? What's the algorithmic approach to life balance?</p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-title">2. Context-Aware Personalization</div>
+                <p class="problem-description">Can AI truly understand individual context beyond basic preferences? How do we build models that capture the nuance of personal history, values, and circumstances?</p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-title">3. Measurement Without Surveillance</div>
+                <p class="problem-description">How do we quantify human flourishing while preserving privacy and autonomy? What metrics matter, and how do we collect them ethically?</p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-title">4. Sustainable Behavior Change</div>
+                <p class="problem-description">Why do most behavior change interventions fail long-term? What separates temporary motivation from lasting transformation? Can we systematize habit formation?</p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-title">5. Integration Architecture</div>
+                <p class="problem-description">What's the right technical architecture for integrating fragmented life systems (calendar, health, finance, relationships)? How do we build a true Human OS?</p>
+            </div>
+
+            <div class="problem-item">
+                <div class="problem-title">6. Collective Wisdom Extraction</div>
+                <p class="problem-description">How do we surface and synthesize collective intelligence from communities? What are the mechanisms for turning individual insights into group knowledge?</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications -->
+    <section class="publications-section">
+        <h2 class="section-title">Research Output</h2>
+        <p class="section-subtitle">Publications, papers, and ongoing work</p>
+        
+        <div class="publication-item">
+            <div class="pub-title">Human Operating Systems: A Framework for Integrated Life Optimization</div>
+            <div class="pub-meta">NAL Research Lab • 2025</div>
+            <span class="pub-status">In Preparation</span>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-title">AI Agents for Personal Optimization: Design Principles and Implementation</div>
+            <div class="pub-meta">NAL Research Lab • 2025</div>
+            <span class="pub-status">In Preparation</span>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-title">Beyond Productivity: Measuring Holistic Human Flourishing</div>
+            <div class="pub-meta">NAL Research Lab • 2025</div>
+            <span class="pub-status">In Preparation</span>
+        </div>
+
+        <div class="publication-item">
+            <div class="pub-title">The Fragmentation Problem: Why Current Personal Software Fails</div>
+            <div class="pub-meta">NAL Research Lab • 2024</div>
+            <span class="pub-status">Working Paper</span>
+        </div>
+    </section>
+
+    <!-- Collaboration -->
+    <section class="collab-section">
+        <h2 class="section-title">Collaboration Opportunities</h2>
+        <p class="section-subtitle">We're actively seeking partners across academia, industry, and research</p>
+        <div class="collab-grid">
+            <div class="collab-card">
+                <h3>Academic Partnerships</h3>
+                <p>Collaborate with universities on research projects, PhD programs, and interdisciplinary studies in human systems optimization.</p>
+            </div>
+            <div class="collab-card">
+                <h3>Research Grants</h3>
+                <p>Joint grant applications for funding human-centered AI research, behavioral science, and systems design.</p>
+            </div>
+            <div class="collab-card">
+                <h3>Data Collaboration</h3>
+                <p>Ethical data sharing partnerships to advance research while preserving privacy and user autonomy.</p>
+            </div>
+            <div class="collab-card">
+                <h3>Open Source</h3>
+                <p>Contributing tools, frameworks, and methodologies to the research community under open licenses.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section>
+        <div class="cta-section">
+            <h2>Join the Research</h2>
+            <p>Whether you're a researcher, academic institution, or simply curious about human systems optimization—we'd love to collaborate.</p>
+            <a href="/cdn-cgi/l/email-protection#710314021410031219311f101d5f191e1d15181f16" class="btn">Contact Research Lab</a>
+  

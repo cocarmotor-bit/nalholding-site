@@ -1,137 +1,1375 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NAL Holding — Human Upgrade Systems</title>
-  <meta name="description" content="NAL Holding is a research-driven holding company building human upgrade systems across time, health, intelligence, and future civilization." />
-  <style>
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: #0b0b0b;
-      color: #f5f5f5;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 48px 24px;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 80px;
-    }
-    .logo {
-      font-weight: 700;
-      font-size: 20px;
-      letter-spacing: 0.5px;
-    }
-    nav a {
-      color: #aaa;
-      margin-left: 24px;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    nav a:hover {
-      color: #fff;
-    }
-    h1 {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-    .subtitle {
-      font-size: 20px;
-      color: #bbb;
-      max-width: 700px;
-    }
-    section {
-      margin-top: 120px;
-    }
-    h2 {
-      font-size: 28px;
-      margin-bottom: 16px;
-    }
-    p {
-      max-width: 760px;
-      color: #ccc;
-    }
-    footer {
-      margin-top: 140px;
-      padding-top: 32px;
-      border-top: 1px solid #222;
-      font-size: 14px;
-      color: #777;
-    }
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 36px;
-      }
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      nav {
-        margin-top: 16px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAL Holding — Human Operating Systems</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-black: #0A0F1F;
+            --ai-blue: #3B82F6;
+            --accent-cyan: #06B6D4;
+            --soft-gray: #9CA3AF;
+            --light-bg: #F9FAFB;
+            --white: #FFFFFF;
+            --card-hover: rgba(59, 130, 246, 0.05);
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, sans-serif;
+            background: var(--deep-black);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 15, 31, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            padding: 1.5rem 6%;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            height: 65px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0.3rem 0;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: -8px;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0.8;
+        }
+
+        nav.scrolled .logo {
+            height: 55px;
+        }
+
+        .logo:hover {
+            transform: translateY(-1px);
+        }
+
+        .logo:hover::before {
+            opacity: 1;
+            background: radial-gradient(ellipse at center, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+        }
+
+        .logo img {
+            height: 100%;
+            width: auto;
+            display: block;
+            filter: brightness(1.25) contrast(1.15) drop-shadow(0 0 12px rgba(59, 130, 246, 0.25)) drop-shadow(0 2px 8px rgba(255, 255, 255, 0.1));
+        }
+
+        .logo:hover img {
+            filter: brightness(1.3) contrast(1.2) drop-shadow(0 0 16px rgba(59, 130, 246, 0.35)) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.15));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--soft-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            letter-spacing: 0.01em;
+        }
+
+        .nav-links a:hover {
+            color: var(--ai-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            gap: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at 70% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-text h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--soft-gray);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-family: 'Work Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--ai-blue);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--soft-gray);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            background: rgba(59, 130, 246, 0.03);
+            color: var(--white);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            height: 500px;
+            animation: fadeIn 1.5s ease-out 0.6s backwards;
+        }
+
+        .os-diagram {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .central-node {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ai-blue), var(--accent-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .orbit-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .orbit-node:nth-child(2) {
+            top: 20%;
+            right: 15%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .orbit-node:nth-child(3) {
+            top: 50%;
+            right: 5%;
+            animation: float 4s ease-in-out infinite 1s;
+        }
+
+        .orbit-node:nth-child(4) {
+            bottom: 20%;
+            right: 20%;
+            animation: float 4s ease-in-out infinite 2s;
+        }
+
+        .orbit-node:nth-child(5) {
+            bottom: 15%;
+            left: 20%;
+            animation: float 4s ease-in-out infinite 3s;
+        }
+
+        .orbit-node:nth-child(6) {
+            top: 30%;
+            left: 10%;
+            animation: float 4s ease-in-out infinite 1.5s;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 5%;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--soft-gray);
+            font-size: 1.2rem;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0F1629 100%);
+        }
+
+        /* Why Now Section */
+        .why-now-section {
+            background: var(--deep-black);
+            border-top: 1px solid rgba(59, 130, 246, 0.1);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .why-now-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-now-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .why-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .why-now-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--ai-blue);
+        }
+
+        .why-now-card p {
+            color: var(--soft-gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .problem-card:hover {
+            background: rgba(59, 130, 246, 0.03);
+            border-color: rgba(59, 130, 246, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .problem-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .problem-card h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .problem-card p {
+            color: var(--soft-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Solution Framework */
+        .solution-section {
+            background: var(--deep-black);
+        }
+
+        .framework-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 3rem auto;
+        }
+
+        .framework-node {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(6, 182, 212, 0.1));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 12px;
+            padding: 1.5rem 2.5rem;
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .framework-node:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .arrow {
+            font-size: 1.5rem;
+            color: var(--ai-blue);
+            opacity: 0.5;
+        }
+
+        /* Ecosystem Grid */
+        .ecosystem-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0F1629 100%);
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .ecosystem-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .ecosystem-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(59, 130, 246, 0.3);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .card-category {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ai-blue);
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .product-tag {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--ai-blue);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .product-icon {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+            margin-right: 0.3rem;
+            opacity: 0.8;
+        }
+
+        .center-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Flagship Product */
+        .flagship-section {
+            background: var(--deep-black);
+        }
+
+        .mindnal-logo-container {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .mindnal-logo {
+            width: 80px;
+            height: 80px;
+            filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.25));
+            transition: all 0.3s ease;
+        }
+
+        .mindnal-logo:hover {
+            filter: drop-shadow(0 0 30px rgba(59, 130, 246, 0.4));
+        }
+
+        .flagship-text h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--ai-blue);
+            margin-bottom: 2rem;
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 4px;
+        }
+
+        .flagship-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .flagship-mockup {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(6, 182, 212, 0.05));
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 20px;
+            padding: 3rem;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .flagship-mockup::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .mockup-placeholder {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            z-index: 1;
+            opacity: 0.3;
+        }
+
+        .flagship-text h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .flagship-text .quote {
+            font-size: 1.3rem;
+            color: var(--soft-gray);
+            font-style: italic;
+            margin: 2rem 0;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--ai-blue);
+            line-height: 1.7;
+        }
+
+        /* Research Section */
+        .research-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0F1629 100%);
+        }
+
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .research-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .research-card:hover {
+            background: rgba(59, 130, 246, 0.03);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .research-card h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Founder Section */
+        .founder-section {
+            background: var(--deep-black);
+            padding: 8rem 5%;
+        }
+
+        .founder-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .founder-portrait {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.2));
+            margin: 0 auto 2rem;
+            border: 3px solid rgba(59, 130, 246, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .founder-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--ai-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .founder-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--soft-gray);
+            line-height: 1.8;
+            margin-top: 2rem;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            background: linear-gradient(180deg, var(--deep-black) 0%, #0F1629 100%);
+        }
+
+        .timeline {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 3rem auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--ai-blue), transparent);
+            z-index: 0;
+        }
+
+        .timeline-node {
+            background: rgba(10, 15, 31, 0.9);
+            border: 2px solid var(--ai-blue);
+            border-radius: 12px;
+            padding: 2rem;
+            min-width: 150px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ai-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-label {
+            font-size: 0.9rem;
+            color: var(--soft-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--deep-black);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 4rem 5% 2rem;
+        }
+
+        .footer-brand {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-logo {
+            height: 55px;
+            opacity: 0.7;
+            margin-bottom: 1.5rem;
+            filter: grayscale(20%) brightness(1.2) contrast(1.1) drop-shadow(0 0 8px rgba(59, 130, 246, 0.15));
+            transition: all 0.3s ease;
+        }
+
+        .footer-logo:hover {
+            opacity: 0.9;
+            filter: grayscale(0%) brightness(1.25) contrast(1.15) drop-shadow(0 0 12px rgba(59, 130, 246, 0.25));
+            transform: scale(1.02);
+        }
+
+        .footer-brand-text {
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-column h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--ai-blue);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--soft-gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--soft-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 5%;
+            }
+
+            nav.scrolled {
+                padding: 1.2rem 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .logo {
+                height: 50px;
+            }
+
+            nav.scrolled .logo {
+                height: 45px;
+            }
+
+            .mindnal-logo {
+                width: 60px;
+                height: 60px;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 6rem 5% 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-text p {
+                font-size: 1.1rem;
+            }
+
+            .hero-visual {
+                height: 300px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .flagship-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .timeline::before {
+                width: 2px;
+                height: 100%;
+                left: 50%;
+                top: 0;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
 </head>
 <body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+            <img src="nalholding.png" alt="NAL Holding logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#vision">Vision</a></li>
+            <li><a href="#ecosystem">Ecosystem</a></li>
+            <li><a href="#flagship">Flagship</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Upgrading Humans. Before Upgrading the World.</h1>
+            <p>NAL Holding develops integrated systems that enhance human capability at the foundational level—starting with how individuals manage time, health, cognition, and collective action.</p>
+            <p style="font-size: 0.95rem; color: rgba(156, 163, 175, 0.8); margin-top: 1rem; margin-bottom: 2.5rem;">Research-backed. Systems-focused. Built for decades.</p>
+            <div class="cta-buttons">
+                <a href="#ecosystem" class="btn btn-primary">Explore Ecosystem</a>
+                <a href="#research" class="btn btn-secondary">Research Vision</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="os-diagram">
+                <div class="central-node">HUMAN OS</div>
+                <div class="orbit-node">TIME</div>
+                <div class="orbit-node">HEALTH</div>
+                <div class="orbit-node">SELF</div>
+                <div class="orbit-node">COMMUNITY</div>
+                <div class="orbit-node">WORLD</div>
+            </div>
+        </div>
+    </section>
 
-    <header>
-      <div class="logo">NAL Holding</div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main>
-      <h1>Human Upgrade Systems</h1>
-      <p class="subtitle">
-        NAL Holding is a research-driven holding company designing next-generation
-        systems to upgrade human time, health, intelligence, and future civilization.
-      </p>
-
-      <section id="about">
-        <h2>About</h2>
-        <p>
-          NAL Holding operates at the intersection of research, system design,
-          and long-term human development. The company focuses on building
-          structured frameworks — not short-term products — that improve how
-          individuals and societies think, learn, operate, and evolve.
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <h2 class="section-title">The Gap Between Progress and Capacity</h2>
+        <p class="section-subtitle" style="max-width: 800px; margin: 0 auto 4rem; font-size: 1.1rem; line-height: 1.8;">
+            Technology advances exponentially. Human capacity does not.<br><br>
+            We build smarter tools while operating with fragmented systems for time, health, decision-making, and coordination. The result: chronic overload, declining wellness, and untapped human potential.<br><br>
+            The bottleneck is not technology. It is the absence of integrated systems for human optimization.
         </p>
-        <p>
-          Our work spans education systems, human operating models, intelligence
-          frameworks, and future-oriented civilization design.
-        </p>
-      </section>
+    </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>
-          For research, collaboration, or official inquiries:
-        </p>
-        <p>
-          📧 <strong>contact@nalholding.com</strong>
-        </p>
-      </section>
-    </main>
+    <!-- Core Principle Section -->
+    <section class="why-now-section">
+        <h2 class="section-title">Our Principle</h2>
+        <div class="why-now-content" style="max-width: 900px; margin: 0 auto;">
+            <p style="font-size: 1.15rem; line-height: 1.9; color: var(--soft-gray); text-align: center; margin-bottom: 2rem;">
+                We believe in upgrading humans before upgrading the world.
+            </p>
+            <p style="font-size: 1.05rem; line-height: 1.8; color: var(--soft-gray); text-align: center;">
+                No amount of external progress compensates for fragmented human systems. Sustainable advancement requires optimizing the operating systems humans use to think, decide, collaborate, and act. We start at the individual level and scale to communities, organizations, and civilization.
+            </p>
+            <p style="font-size: 1.05rem; line-height: 1.8; color: var(--ai-blue); text-align: center; margin-top: 2rem; font-weight: 500;">
+                First: upgrade the human. Then: upgrade everything else.
+            </p>
+        </div>
+    </section>
 
-    <footer>
-      © <span id="year"></span> NAL Holding. All rights reserved.
+    <!-- Ecosystem Architecture Description -->
+    <section style="background: var(--deep-black); padding: 5rem 5%;">
+        <div style="max-width: 900px; margin: 0 auto; text-align: center;">
+            <h2 class="section-title">Platform Architecture</h2>
+            <p style="color: var(--soft-gray); line-height: 1.8; margin-bottom: 2rem;">
+                NAL Holding's ecosystem is structured as a layered system with the Human Operating System (HOS) at its core. Six upgrade domains—Time, Health, Self, Community, World, and Humanity—form concentric rings around HOS, with influence flowing outward from individual optimization to collective coordination to civilizational impact.
+            </p>
+            <p style="color: var(--soft-gray); line-height: 1.8; margin-bottom: 2rem;">
+                This architecture ensures that domain-specific improvements remain coherent with the broader system. Individual time optimization integrates with health requirements. Cognitive enhancement coordinates with community responsibilities. The entire structure operates as an integrated platform rather than disconnected tools.
+            </p>
+            <div style="display: inline-block; padding: 1.5rem 2.5rem; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; margin-top: 1rem;">
+                <p style="font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; color: var(--ai-blue); letter-spacing: 0.05em;">
+                    CENTER → INDIVIDUAL DOMAINS → COLLECTIVE SYSTEMS → CIVILIZATIONAL IMPACT
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Framework -->
+    <section class="solution-section" id="vision">
+        <h2 class="section-title">Flow of Influence</h2>
+        <p class="section-subtitle">Capability enhancement flows from individual systems to collective coordination to civilizational impact</p>
+        <div class="framework-flow">
+            <div class="framework-node">INDIVIDUAL<br/><span style="font-size: 0.7rem; opacity: 0.7;">Time • Health • Self</span></div>
+            <div class="arrow">→</div>
+            <div class="framework-node">COLLECTIVE<br/><span style="font-size: 0.7rem; opacity: 0.7;">Community</span></div>
+            <div class="arrow">→</div>
+            <div class="framework-node">CIVILIZATION<br/><span style="font-size: 0.7rem; opacity: 0.7;">World</span></div>
+            <div class="arrow">→</div>
+            <div class="framework-node">LONG-TERM<br/><span style="font-size: 0.7rem; opacity: 0.7;">Humanity</span></div>
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: 3rem auto 0; color: var(--soft-gray); line-height: 1.8;">
+            Human Operating System (HOS) sits at the center of this flow, ensuring coherence across all scales of intervention.
+        </p>
+    </section>
+
+    <!-- Ecosystem Overview -->
+    <section class="ecosystem-section" id="ecosystem">
+        <h2 class="section-title">The Human Upgrade Ecosystem</h2>
+        <p class="section-subtitle" style="max-width: 900px; margin: 0 auto 4rem; line-height: 1.8;">
+            NAL Holding operates as a unified platform ecosystem with the Human Operating System (HOS) at its center. Rather than building disconnected applications, we develop integrated systems across six domains—Time, Health, Self, Community, World, and Humanity—each connected through shared infrastructure and a common behavioral architecture. The result is a coherent capability enhancement framework that scales from individual optimization to collective coordination.
+        </p>
+
+        <!-- Core System -->
+        <div style="max-width: 900px; margin: 0 auto 5rem; padding: 3rem; background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.2); border-radius: 16px;">
+            <h3 style="font-family: 'Syne', sans-serif; font-size: 1.8rem; margin-bottom: 1.5rem; text-align: center;">Human Operating System (HOS)</h3>
+            <p style="color: var(--soft-gray); line-height: 1.8; text-align: center; margin-bottom: 1.5rem;">
+                The Human Operating System is the foundational integration layer that synthesizes time management, health optimization, cognitive enhancement, and behavioral architecture into a unified decision-making environment. It serves as the central intelligence that coordinates across all domains, ensuring that individual systems work coherently rather than competing for attention or resources.
+            </p>
+            <p style="color: var(--ai-blue); line-height: 1.8; text-align: center; font-weight: 500;">
+                HOS integrates: temporal intelligence • physiological optimization • cognitive systems • behavioral models • decision architecture
+            </p>
+        </div>
+
+        <!-- Domain Structure -->
+        <h3 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 3rem; text-align: center;">Six Upgrade Domains</h3>
+        
+        <div class="ecosystem-grid" style="max-width: 1400px;">
+            <div class="ecosystem-card">
+                <div class="card-category">Domain 01</div>
+                <h3 class="card-title">Time Upgrade</h3>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.95rem;">
+                    <strong>Purpose:</strong> Optimize temporal allocation and decision-making under time constraints.
+                </p>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.9rem;">
+                    Systems: Temporal intelligence platforms, priority optimization frameworks, attention management tools
+                </p>
+            </div>
+
+            <div class="ecosystem-card">
+                <div class="card-category">Domain 02</div>
+                <h3 class="card-title">Health Upgrade</h3>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.95rem;">
+                    <strong>Purpose:</strong> Integrate physiological optimization with behavioral and environmental factors.
+                </p>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.9rem;">
+                    Systems: Biometric integration platforms, nutrition optimization, sleep architecture, exercise coordination
+                </p>
+            </div>
+
+            <div class="ecosystem-card">
+                <div class="card-category">Domain 03</div>
+                <h3 class="card-title">Self Upgrade</h3>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.95rem;">
+                    <strong>Purpose:</strong> Enhance cognitive capability, decision-making, and personal development systems.
+                </p>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.9rem;">
+                    Systems: Cognitive enhancement platforms, learning systems, habit architecture, mental models frameworks
+                </p>
+            </div>
+
+            <div class="ecosystem-card">
+                <div class="card-category">Domain 04</div>
+                <h3 class="card-title">Community Upgrade</h3>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.95rem;">
+                    <strong>Purpose:</strong> Enable coordinated decision-making and knowledge synthesis across groups.
+                </p>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.9rem;">
+                    Systems: Collective intelligence platforms, coordination frameworks, distributed collaboration tools
+                </p>
+            </div>
+
+            <div class="ecosystem-card">
+                <div class="card-category">Domain 05</div>
+                <h3 class="card-title">World Upgrade</h3>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.95rem;">
+                    <strong>Purpose:</strong> Apply optimized human systems to civilizational challenges and global coordination.
+                </p>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.9rem;">
+                    Systems: Global impact platforms, institutional coordination frameworks, systems-level intervention tools
+                </p>
+            </div>
+
+            <div class="ecosystem-card">
+                <div class="card-category">Domain 06</div>
+                <h3 class="card-title">Humanity Upgrade</h3>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.95rem;">
+                    <strong>Purpose:</strong> Long-term capability development for multi-generational and existential challenges.
+                </p>
+                <p style="color: var(--soft-gray); line-height: 1.7; margin-top: 1rem; font-size: 0.9rem;">
+                    Systems: Long-term research platforms, existential risk frameworks, interplanetary coordination systems
+                </p>
+            </div>
+        </div>
+
+        <!-- Domain Relationship -->
+        <div style="max-width: 900px; margin: 4rem auto 0; padding: 2.5rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px;">
+            <h4 style="font-family: 'Syne', sans-serif; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--ai-blue);">Integration Architecture</h4>
+            <p style="color: var(--soft-gray); line-height: 1.8; font-size: 0.95rem;">
+                All domains connect through the central Human Operating System rather than operating as independent silos. HOS maintains coherence across domains by managing resource allocation, priority conflicts, and cross-domain optimization. When a user improves time management (Domain 01), HOS ensures this integrates with health optimization (Domain 02) and cognitive performance (Domain 03). The system architecture prevents domain-specific improvements from degrading performance in other areas—a fundamental flaw in traditional fragmented approaches.
+            </p>
+        </div>
+    </section>
+
+    <!-- Flagship Product -->
+    <section class="flagship-section" id="flagship">
+        <h2 class="section-title">Flagship Implementation: MindNAL</h2>
+        <p class="section-subtitle">The first complete implementation of the Human Operating System architecture</p>
+        <div class="flagship-content">
+            <div class="flagship-mockup">
+                <div class="mockup-placeholder">MINDNAL<br/>INTERFACE</div>
+            </div>
+            <div class="flagship-text">
+                <div class="mindnal-logo-container">
+                    <img src="mindnal.png" alt="MindNAL Human Operating System logo" class="mindnal-logo">
+                </div>
+                <h3>MindNAL</h3>
+                <div class="platform-badge">Human Operating System • NAL Holding</div>
+                <p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+                    MindNAL serves as the reference implementation of HOS—integrating temporal intelligence (Domain 01), physiological optimization (Domain 02), and cognitive enhancement (Domain 03) into a unified decision-making environment. Rather than managing these systems independently, MindNAL coordinates across domains to prevent resource conflicts and optimize for holistic outcomes.
+                </p>
+                <p style="font-size: 1rem; line-height: 1.7; color: var(--soft-gray); margin-bottom: 1.5rem;">
+                    The platform demonstrates how Human Operating System architecture enables cross-domain optimization that traditional single-purpose tools cannot achieve.
+                </p>
+                <div style="background: rgba(59, 130, 246, 0.05); border-left: 3px solid var(--ai-blue); padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem;">
+                    <p style="font-size: 0.95rem; line-height: 1.7; color: var(--soft-gray);">
+                        <strong style="color: var(--ai-blue);">Architectural Foundation:</strong> Built on behavioral science, systems thinking, and personalized AI—designed for systematic capability development rather than reactive task management.
+                    </p>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#research" class="btn btn-primary">Research Foundation</a>
+                    <a href="#contact" class="btn btn-secondary">Institutional Access</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="research-section" id="research" style="background: var(--deep-black);">
+        <h2 class="section-title">Research Foundations</h2>
+        <p class="section-subtitle">Interdisciplinary approach to human systems optimization</p>
+        
+        <!-- Credibility Framework -->
+        <div style="max-width: 900px; margin: 0 auto 4rem; padding: 2.5rem; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px;">
+            <h4 style="font-family: 'Syne', sans-serif; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--ai-blue);">Early-Stage System Development</h4>
+            <p style="color: var(--soft-gray); line-height: 1.8; font-size: 0.95rem; margin-bottom: 1.5rem;">
+                NAL Holding establishes credibility through systematic framework development, research-backed architectures, and founder-led experimentation rather than conventional market metrics. The company operates on a research timeline—building foundational systems before scaling to mass deployment.
+            </p>
+            <p style="color: var(--soft-gray); line-height: 1.8; font-size: 0.95rem;">
+                Current proof signals: Conceptual architectures for Human Operating System integration • Internal pilot systems testing cross-domain optimization • Research collaborations with academic institutions • Long-term roadmaps validated through behavioral science literature
+            </p>
+        </div>
+
+        <div class="research-grid">
+            <div class="research-card">
+                <h4>AI-Human Symbiosis</h4>
+                <p>Personalized AI systems designed to augment—not replace—human decision-making and capability.</p>
+            </div>
+            <div class="research-card">
+                <h4>Behavioral Architecture</h4>
+                <p>Evidence-based frameworks for sustainable behavior change and habit formation at scale.</p>
+            </div>
+            <div class="research-card">
+                <h4>Systems Integration</h4>
+                <p>Cross-domain optimization methodologies that address competing priorities and resource constraints.</p>
+            </div>
+            <div class="research-card">
+                <h4>Collective Intelligence</h4>
+                <p>Mechanisms for coordinated decision-making and knowledge synthesis across distributed networks.</p>
+            </div>
+        </div>
+
+        <!-- What NAL Is Not -->
+        <div style="max-width: 900px; margin: 4rem auto 0; padding: 2.5rem; background: rgba(255, 255, 255, 0.02); border-left: 3px solid var(--ai-blue); border-radius: 0 12px 12px 0;">
+            <h4 style="font-family: 'Syne', sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem;">Clarification: What NAL Holding Is Not</h4>
+            <ul style="color: var(--soft-gray); line-height: 2; font-size: 0.95rem; list-style: none; padding: 0;">
+                <li>→ Not a consumer productivity app optimizing for engagement metrics</li>
+                <li>→ Not a short-term startup targeting rapid acquisition or exit</li>
+                <li>→ Not a marketing-driven AI tool leveraging current trend cycles</li>
+                <li style="margin-top: 1rem; color: var(--ai-blue); font-weight: 500;">→ NAL Holding is a long-term platform company building foundational human systems infrastructure</li>
+            </ul>
+        </div>
+
+        <div class="center-cta">
+            <a href="research-lab.html" class="btn btn-primary">NAL Research Lab →</a>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder-section" id="about">
+        <div class="founder-content">
+            <div class="founder-portrait">AMS</div>
+            <div class="founder-title">Founder & System Architect</div>
+            <h2 class="section-title">Abbas Mohamad Salah</h2>
+            <p style="color: var(--soft-gray); font-size: 1.05rem; line-height: 1.8; margin-top: 2rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Engineer and ecosystem builder focused on designing AI-driven human operating systems that integrate time, health, intelligence, and community at scale.
+            </p>
+            <p style="color: var(--soft-gray); font-size: 0.95rem; line-height: 1.8; margin-top: 1.5rem; max-width: 700px; margin-left: auto; margin-right: auto; opacity: 0.8;">
+                Operating at the intersection of systems architecture, behavioral science, and long-term platform development. Building NAL Holding as a 20-50 year research and deployment infrastructure for human capability enhancement.
+            </p>
+        </div>
+    </section>
+
+    <!-- Who This Is For -->
+    <section class="research-section">
+        <h2 class="section-title">Strategic Alignment</h2>
+        <p class="section-subtitle">NAL Holding operates on research timelines and seeks partners aligned with long-term system development</p>
+        <div class="research-grid" style="max-width: 1000px; margin: 0 auto;">
+            <div class="research-card">
+                <h4>Institutional Investors</h4>
+                <p>Partners focused on category creation in human systems infrastructure. Patient capital aligned with 10+ year deployment horizons and research-backed development methodologies.</p>
+            </div>
+            <div class="research-card">
+                <h4>Research Institutions</h4>
+                <p>Universities and laboratories advancing interdisciplinary work in AI-human systems, behavioral science, collective intelligence, and systems architecture.</p>
+            </div>
+            <div class="research-card">
+                <h4>Strategic Organizations</h4>
+                <p>Enterprises and institutions seeking systematic frameworks for human capability development across teams, communities, and extended networks.</p>
+            </div>
+            <div class="research-card">
+                <h4>Systems Architects</h4>
+                <p>Individuals committed to long-term human optimization through integrated, evidence-based approaches rather than fragmented point solutions.</p>
+            </div>
+        </div>
+        
+        <!-- Trust Signals -->
+        <div style="max-width: 800px; margin: 4rem auto 0; text-align: center;">
+            <p style="color: var(--soft-gray); font-size: 0.9rem; line-height: 1.8; opacity: 0.7;">
+                NAL Holding operates with transparent research methodologies, published frameworks, and systematic documentation. All architectural decisions are grounded in peer-reviewed behavioral science, systems theory, and empirical validation rather than speculative claims.
+            </p>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+        <h2 class="section-title">Long-Term Vision</h2>
+        <p class="section-subtitle">Building infrastructure for decades, not quarters</p>
+        <div class="timeline">
+            <div class="timeline-node">
+                <div class="timeline-year">2024</div>
+                <div class="timeline-label">Foundation</div>
+            </div>
+            <div class="timeline-node">
+                <div class="timeline-year">2030</div>
+                <div class="timeline-label">Expansion</div>
+            </div>
+            <div class="timeline-node">
+                <div class="timeline-year">2050</div>
+                <div class="timeline-label">Global Impact</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-brand">
+            <img src="nalholding.png" alt="NAL Holding logo" class="footer-logo">
+            <p class="footer-brand-text">
+                <strong>Human Operating Systems</strong> — A new category at the intersection of AI, behavioral science, and systems architecture<br>
+                <span style="opacity: 0.7; font-size: 0.85rem; margin-top: 0.5rem; display: block;">Building foundational infrastructure for human capability enhancement</span>
+            </p>
+        </div>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#vision">Vision & Principle</a></li>
+                    <li><a href="#ecosystem">Ecosystem Architecture</a></li>
+                    <li><a href="#flagship">Flagship System</a></li>
+                    <li><a href="investor-partner.html">Investor Overview</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Research</h4>
+                <ul>
+                    <li><a href="research-lab.html">Research Lab</a></li>
+                    <li><a href="research-lab.html#domains">Research Domains</a></li>
+                    <li><a href="research-lab.html#publications">Publications</a></li>
+                    <li><a href="research-lab.html#collaboration">Collaboration</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Organization</h4>
+                <ul>
+                    <li><a href="#about">Leadership</a></li>
+                    <li><a href="#vision">Long-Term Vision</a></li>
+                    <li><a href="investor-partner.html">Strategic Partners</a></li>
+                    <li><a href="#ecosystem">System Architecture</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Intelligence</h4>
+                <ul>
+                    <li><a href="mailto:research@nal.holding">Research Collaboration</a></li>
+                    <li><a href="mailto:partners@nal.holding">Strategic Partners</a></li>
+                    <li><a href="mailto:institutional@nal.holding">Institutional Access</a></li>
+                    <li><a href="mailto:contact@nal.holding">General Inquiry</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Category Positioning Statement -->
+        <div style="max-width: 800px; margin: 3rem auto 2rem; padding: 2rem; background: rgba(255, 255, 255, 0.02); border-radius: 8px; text-align: center;">
+            <p style="color: var(--soft-gray); font-size: 0.9rem; line-height: 1.8;">
+                NAL Holding operates as a research-backed platform company creating the Human Operating Systems category—bridging academic research, technology infrastructure, and systematic human development. Not a consumer app. Not a short-term startup. A long-term systems architecture for capability enhancement.
+            </p>
+        </div>
+        
+        <div class="footer-bottom">
+            © NAL Holding — Human Operating Systems Platform
+        </div>
     </footer>
 
-  </div>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
 
-</body>
-</html>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.problem-card, .ecosystem-card, .research-card, .framework-node').forEach(el => {
+            el.style

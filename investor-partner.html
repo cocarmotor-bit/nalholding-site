@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAL Holding — Investor & Partner Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-black: #0A0F1F;
+            --ai-blue: #3B82F6;
+            --soft-gray: #9CA3AF;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Work Sans', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--deep-black);
+            line-height: 1.6;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+
+        /* Header */
+        header {
+            background: var(--deep-black);
+            color: var(--white);
+            padding: 4rem 6%;
+            text-align: center;
+        }
+
+        .header-logo {
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            display: block;
+            filter: brightness(1.25) contrast(1.15) drop-shadow(0 0 12px rgba(59, 130, 246, 0.25)) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.1));
+            transition: all 0.3s ease;
+        }
+
+        .header-logo:hover {
+            filter: brightness(1.3) contrast(1.2) drop-shadow(0 0 16px rgba(59, 130, 246, 0.35)) drop-shadow(0 2px 12px rgba(255, 255, 255, 0.15));
+            transform: scale(1.02);
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--soft-gray);
+            font-weight: 300;
+        }
+
+        /* Content Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 4rem;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--deep-black);
+            border-bottom: 3px solid var(--ai-blue);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-content {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #374151;
+        }
+
+        /* Key Points */
+        .key-points {
+            display: grid;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .point {
+            background: #F9FAFB;
+            border-left: 4px solid var(--ai-blue);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .point h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--deep-black);
+        }
+
+        .point p {
+            color: #6B7280;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 1.5rem;
+            background: #F9FAFB;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ai-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #6B7280;
+        }
+
+        /* Flagship Reference */
+        .flagship-reference {
+            background: #F9FAFB;
+            border-left: 4px solid var(--ai-blue);
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .flagship-reference h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--deep-black);
+        }
+
+        .flagship-reference .platform-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ai-blue);
+            display: inline-block;
+            margin-bottom: 1rem;
+            padding: 0.3rem 0.8rem;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: 4px;
+        }
+
+        .mindnal-logo-small {
+            width: 40px;
+            height: 40px;
+            vertical-align: middle;
+            margin-right: 0.8rem;
+            opacity: 0.9;
+        }
+
+        /* Ecosystem Map */
+        .ecosystem-map {
+            background: #F9FAFB;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .ecosystem-layer {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .ecosystem-layer:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .layer-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--ai-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .layer-products {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            margin-top: 2rem;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            page-break-inside: avoid;
+        }
+
+        .timeline-year {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--ai-blue);
+            min-width: 100px;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-left: 2rem;
+            border-left: 2px solid #E5E7EB;
+        }
+
+        .timeline-content h4 {
+            font-family: 'Syne', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: var(--deep-black);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-box h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info {
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-email {
+            color: var(--ai-blue);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--ai-blue);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .print-btn:hover {
+            background: #2563EB;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="nalholding.png" alt="NAL Holding logo" class="header-logo">
+        <p class="tagline">Human Upgrade Ecosystem</p>
+    </header>
+
+    <div class="container">
+        <!-- Vision -->
+        <div class="section">
+            <h2 class="section-title">Vision</h2>
+            <div class="section-content">
+                <p>NAL Holding builds AI-driven systems that systematically upgrade human capability across six dimensions: Time, Health, Self, Community, World, and Humanity. We're not building apps—we're building the operating system for human optimization.</p>
+                
+                <div class="key-points">
+                    <div class="point">
+                        <h3>The Problem</h3>
+                        <p>Humans are fragmented across 100+ tools with zero integration. Burnout, health decline, and untapped potential are at crisis levels. The current systems are reactive, disconnected, and failing.</p>
+                    </div>
+                    <div class="point">
+                        <h3>Our Solution</h3>
+                        <p>A unified Human Operating System that integrates time management, health optimization, cognitive enhancement, and global impact into one coherent framework—powered by AI that understands individual context.</p>
+                    </div>
+                    <div class="point">
+                        <h3>Why Now</h3>
+                        <p>AI has reached maturity. Personalization at scale is finally possible. Global burnout is forcing a reckoning with how we manage human systems. The market is ready for fundamental change.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Opportunity -->
+        <div class="section">
+            <h2 class="section-title">Market Opportunity</h2>
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-number">$8.5T</div>
+                    <div class="stat-label">Global Wellness Market</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$500B</div>
+                    <div class="stat-label">Productivity Software</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">$180B</div>
+                    <div class="stat-label">EdTech Market</div>
+                </div>
+            </div>
+            <div class="section-content" style="margin-top: 2rem;">
+                <p>We're not competing in one vertical—we're creating a new category: <strong>Human Operating Systems</strong>. Our ecosystem spans wellness, productivity, education, and community building, with AI integration as the unifying force.</p>
+            </div>
+        </div>
+
+        <!-- Ecosystem Map -->
+        <div class="section">
+            <h2 class="section-title">Ecosystem Map</h2>
+            <div class="ecosystem-map">
+                <div class="ecosystem-layer">
+                    <div class="layer-title">⏱ Time Upgrade Layer</div>
+                    <div class="layer-products">ClockNAL • TaskNAL • CalendarNAL</div>
+                </div>
+                <div class="ecosystem-layer">
+                    <div class="layer-title">❤️ Health Upgrade Layer</div>
+                    <div class="layer-products">DietNAL • SleepNAL • FitnessNAL • MentalNAL</div>
+                </div>
+                <div class="ecosystem-layer">
+                    <div class="layer-title">🧠 Self Upgrade Layer</div>
+                    <div class="layer-products">MindNAL (Flagship) • LearnNAL • JournalNAL • HabitNAL</div>
+                </div>
+                <div class="ecosystem-layer">
+                    <div class="layer-title">🌍 Community Layer</div>
+                    <div class="layer-products">EduNAL • CoCar • CollabNAL • MentorNAL</div>
+                </div>
+                <div class="ecosystem-layer">
+                    <div class="layer-title">🚀 Humanity Layer</div>
+                    <div class="layer-products">EarthNAL • DeepNAL • ResearchNAL • ImpactNAL</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flagship Product -->
+        <div class="section">
+            <h2 class="section-title">Flagship: MindNAL</h2>
+            <div class="flagship-reference">
+                <div class="platform-label">NAL Holding Platform</div>
+                <h4><img src="mindnal.png" alt="MindNAL logo" class="mindnal-logo-small">MindNAL — Human Operating System</h4>
+            </div>
+            <div class="section-content">
+                <p><strong>MindNAL is the Human OS</strong>—a unified command center for managing time, health, goals, learning, and relationships. It's not another productivity app. It's the first system designed to understand your entire life context and optimize across all dimensions simultaneously.</p>
+                
+                <div class="key-points">
+                    <div class="point">
+                        <h3>Core Differentiation</h3>
+                        <p>Cross-dimensional optimization. While competitors focus on single verticals (task management OR health tracking), MindNAL integrates everything and makes intelligent trade-offs between competing priorities.</p>
+                    </div>
+                    <div class="point">
+                        <h3>AI Architecture</h3>
+                        <p>Personalized AI agents that learn individual patterns, predict needs, and proactively suggest interventions. Not reactive notifications—intelligent guidance.</p>
+                    </div>
+                    <div class="point">
+                        <h3>Early Traction</h3>
+                        <p>Beta waitlist at 5,000+ users. Academic partnerships with 3 universities. Research papers in preparation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Roadmap -->
+        <div class="section">
+            <h2 class="section-title">Long-Term Roadmap</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2024-25</div>
+                    <div class="timeline-content">
+                        <h4>Foundation Phase</h4>
+                        <p>Launch MindNAL beta. Establish research lab. Build core ecosystem products (ClockNAL, DietNAL). Prove unit economics.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2026-28</div>
+                    <div class="timeline-content">
+                        <h4>Ecosystem Expansion</h4>
+                        <p>Full ecosystem rollout. Enterprise partnerships. International expansion. Community layer activation (EduNAL, CoCar).</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2030</div>
+                    <div class="timeline-content">
+                        <h4>Platform Maturity</h4>
+                        <p>100M+ users across ecosystem. API platform for third-party integration. Human OS becomes standard framework.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2050</div>
+                    <div class="timeline-content">
+                        <h4>Global Impact</h4>
+                        <p>Humanity Layer fully operational. Global collaboration on existential challenges. Systems thinking as default operating model.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team -->
+        <div class="section">
+            <h2 class="section-title">Leadership</h2>
+            <div class="section-content">
+                <p><strong>Abbas Mohamad Salah</strong> — Founder & System Architect</p>
+                <p style="margin-top: 1rem; line-height: 1.8;">Engineer and ecosystem builder focused on designing AI-driven human operating systems that integrate time, health, intelligence, and community at scale.</p>
+            </div>
+        </div>
+
+        <!-- Partnership Opportunities -->
+        <div class="section">
+            <h2 class="section-title">Partnership Opportunities</h2>
+            <div class="key-points">
+                <div class="point">
+                    <h3>Strategic Investment</h3>
+                    <p>Seed round opening Q2 2025. Seeking partners who understand long-term category creation and are aligned with human-first technology principles.</p>
+                </div>
+                <div class="point">
+                    <h3>Research Collaboration</h3>
+                    <p>Academic institutions, cognitive science labs, and AI research organizations. We're building the science of Human Operating Systems.</p>
+                </div>
+                <div class="point">
+                    <h3>Enterprise Partnerships</h3>
+                    <p>Organizations interested in employee wellness, productivity optimization, and systematic human development programs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-box">
+            <h3>Let's Build the Future of Human Systems</h3>
+            <p>For investment, partnership, or collaboration inquiries:</p>
+            <div class="contact-info">
+                <a href="/cdn-cgi/l/email-protection#2858495a5c464d5a5b68464944064047444c41464f" class="contact-email"><span class="__cf_email__" data-cfemail="deaebfacaab0bbacad9eb0bfb2f0b6b1b2bab7b0b9">[email&#160;protected]</span></a>
+            </div>
